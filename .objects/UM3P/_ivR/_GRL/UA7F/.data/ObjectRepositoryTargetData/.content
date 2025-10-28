@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-16"?>
+<ObjectRepositoryTargetData ContentHash="SFuV9hCBA0SjCfhhmm5XyQ" xmlns="http://schemas.uipath.com/workflow/activities/uix" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ObjectRepositoryTargetData.Data>
+    <TargetAnchorable x:Key="TargetAnchorable" BrowserURL="bcb.gov.br" CVScreenId="d7ff76f9-436e-4642-be97-3712e09dcbd2" CvType="AnyWordGroup" DesignTimeRectangle="410, 738, 149, 31" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' /&gt;&lt;webctrl class='text-right' tableRow='2' tag='TD' /&gt;" Guid="676cb2f9-ff98-4062-a6a3-b8743ee0a6ae" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Banco Central do Brasil' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+      <TargetAnchorable.Anchors>
+        <scg:List x:TypeArguments="ITarget" Capacity="4">
+          <Target CVScreenId="d7ff76f9-436e-4642-be97-3712e09dcbd2" CvTextArea="458, 713, 98, 19" CvTextArgument="Compra (R$)" CvType="Text" DesignTimeRectangle="410, 707, 149, 31" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;&lt;webctrl class='text-right' type='' tag='TH' aaname='Compra (R$)' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Compra (R$)' /&gt;" Guid="f44fe890-50be-4b70-b627-791a48ebb12b" SearchSteps="FuzzySelector, CV" />
+        </scg:List>
+      </TargetAnchorable.Anchors>
+      <imageRef attrName="InformativeScreenshot" originalValue="9b1ef3bc1bfc397d7b37ed1f9e826f2a.png" xmlns="">0_zzGS4Jc006EVWHir0mhHQ</imageRef>
+    </TargetAnchorable>
+    <x:String x:Key="ActivityType">GetText</x:String>
+  </ObjectRepositoryTargetData.Data>
+</ObjectRepositoryTargetData>

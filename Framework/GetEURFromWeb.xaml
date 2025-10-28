@@ -1,0 +1,325 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="GetEURFromWeb" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sco="clr-namespace:System.Collections.ObjectModel;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_TimeoutMs" Type="InArgument(x:String)" />
+    <x:Property Name="in_UrlEur" Type="InArgument(x:String)" />
+    <x:Property Name="out_DT_EUR" Type="OutArgument(sd:DataTable)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap2010:WorkflowViewState.IdRef>GetEURFromWeb_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <sco:Collection x:TypeArguments="x:String">
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Linq.Expressions</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>UiPath.UIAutomationCore.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities</x:String>
+      <x:String>UiPath.Shared.Activities</x:String>
+      <x:String>UiPath.Platform.ObjectLibrary</x:String>
+      <x:String>UiPath.Platform.SyncObjects</x:String>
+      <x:String>UiPath.UIAutomationNext.Activities.Models</x:String>
+      <x:String>System.Text.RegularExpressions</x:String>
+      <x:String>System.Globalization</x:String>
+      <x:String>System.Numerics</x:String>
+      <x:String>UiPath.UIAutomationNext.Contracts</x:String>
+      <x:String>UiPath.UIAutomationNext.Models.CV</x:String>
+    </sco:Collection>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <sco:Collection x:TypeArguments="AssemblyReference">
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Drawing.Common</AssemblyReference>
+      <AssemblyReference>System.Drawing.Primitives</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Net.Mail</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Private.DataContractSerialization</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Formatters</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.Reflection.DispatchProxy</AssemblyReference>
+      <AssemblyReference>System.Reflection.TypeExtensions</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Testing.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Web.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>NPOI.Core</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>System.Text.RegularExpressions</AssemblyReference>
+      <AssemblyReference>System.Runtime.Numerics</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+    </sco:Collection>
+  </TextExpression.ReferencesForImplementation>
+  <Sequence DisplayName="GetEURFromWeb" sap:VirtualizedContainerService.HintSize="1337,961" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="dtEUR" />
+      <Variable x:TypeArguments="x:String" Name="dataEur" />
+      <Variable x:TypeArguments="x:String" Name="compraEur" />
+      <Variable x:TypeArguments="x:String" Name="vendaEur" />
+      <Variable x:TypeArguments="x:String" Name="dataCompleta" />
+      <Variable x:TypeArguments="x:String" Name="compraEurRaw" />
+      <Variable x:TypeArguments="x:String" Name="vendaEurRaw" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <ui:BuildDataTable DataTable="[dtEUR]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="478,92" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;data&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;moeda&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;cotacao_compra&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;cotacao_venda&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+    <TryCatch DisplayName="Try Catch WEB " sap:VirtualizedContainerService.HintSize="452,674" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <TryCatch.Try>
+        <Sequence DisplayName="Tentar" sap:VirtualizedContainerService.HintSize="450,222" sap2010:WorkflowViewState.IdRef="Sequence_3">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <uix:NApplicationCard AttachMode="ByInstance" DisplayName="Edge Banco Central do Brasil" HealingAgentBehavior="Job" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="NApplicationCard_1" InteractionMode="DebuggerApi" ScopeGuid="4e1d8203-3e0a-4724-ace1-3734fc3fb1d2" Version="V2">
+            <uix:NApplicationCard.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="WSSessionData" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Fazer" sap:VirtualizedContainerService.HintSize="512,695" sap2010:WorkflowViewState.IdRef="Sequence_2">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:String" Name="dataEurRaw" />
+                    <Variable x:TypeArguments="x:String" Name="dataBrute" />
+                    <Variable x:TypeArguments="x:String" Name="ano" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <uix:NGetText DisplayName="Get Text 'Euro'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="478,143" sap2010:WorkflowViewState.IdRef="NGetText_1" ScopeIdentifier="4e1d8203-3e0a-4724-ace1-3734fc3fb1d2" TextString="[dataEurRaw]" Version="V5">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable BrowserURL="bcb.gov.br" CVScreenId="0a8a4db4-9e82-4e3a-89f2-2df550729917" ContentHash="Sf75duttskiQ45rNzT1Ymw" CvType="AnyWordGroup" DesignTimeRectangle="282, 738, 128, 31" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' /&gt;&lt;webctrl tableRow='2' tag='TD' /&gt;" Guid="0476cc70-72ab-44c4-835f-704f6936fffc" InformativeScreenshot="708970a7f755d1924d9db974e5c6f3cd.png" Reference="8nUysG0dd0KdgXHyOIuUBQ/8rD8AJknvUuB9DXgnCCg-A" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Banco Central do Brasil' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target CVScreenId="0a8a4db4-9e82-4e3a-89f2-2df550729917" CvTextArea="284, 714, 37, 15" CvTextArgument="Euro" CvType="Text" DesignTimeRectangle="282, 707, 128, 31" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;&lt;webctrl type='' tag='TH' class='' aaname='Euro' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Euro' /&gt;" Guid="ef3ecdd5-0fb5-4ab9-ab5e-fd1be0eefdaf" SearchSteps="FuzzySelector, CV" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                  <ui:MultipleAssign DisplayName="dataEurRaw to yyyy-MM-DD" sap:VirtualizedContainerService.HintSize="478,211" sap2010:WorkflowViewState.IdRef="MultipleAssign_3">
+                    <ui:MultipleAssign.AssignOperations>
+                      <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_5">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:String">[dataBrute]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:String">[System.Text.RegularExpressions.Regex.Match(dataEurRaw, "\d{2}/\d{2}").Value]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_6">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:String">[ano]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:String">[Now.Year.ToString]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                        <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_7">
+                          <ui:AssignOperation.To>
+                            <OutArgument x:TypeArguments="x:String">[dataCompleta]</OutArgument>
+                          </ui:AssignOperation.To>
+                          <ui:AssignOperation.Value>
+                            <InArgument x:TypeArguments="x:String">[dataBrute + "/" + ano]</InArgument>
+                          </ui:AssignOperation.Value>
+                        </ui:AssignOperation>
+                      </scg:List>
+                    </ui:MultipleAssign.AssignOperations>
+                  </ui:MultipleAssign>
+                  <uix:NGetText DisplayName="Get Text 'Compra (R$)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="478,143" sap2010:WorkflowViewState.IdRef="NGetText_2" ScopeIdentifier="4e1d8203-3e0a-4724-ace1-3734fc3fb1d2" TextString="[compraEurRaw]" Version="V5">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable BrowserURL="bcb.gov.br" CVScreenId="d7ff76f9-436e-4642-be97-3712e09dcbd2" ContentHash="SFuV9hCBA0SjCfhhmm5XyQ" CvType="AnyWordGroup" DesignTimeRectangle="410, 738, 149, 31" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' /&gt;&lt;webctrl class='text-right' tableRow='2' tag='TD' /&gt;" Guid="676cb2f9-ff98-4062-a6a3-b8743ee0a6ae" InformativeScreenshot="9b1ef3bc1bfc397d7b37ed1f9e826f2a.png" Reference="8nUysG0dd0KdgXHyOIuUBQ/UA7FN8lk9EmyEKcGG0bCBg" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Banco Central do Brasil' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target CVScreenId="d7ff76f9-436e-4642-be97-3712e09dcbd2" CvTextArea="458, 713, 98, 19" CvTextArgument="Compra (R$)" CvType="Text" DesignTimeRectangle="410, 707, 149, 31" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;&lt;webctrl class='text-right' type='' tag='TH' aaname='Compra (R$)' matching:class='fuzzy' fuzzylevel:class='0.0' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' check:innerText='Compra (R$)' /&gt;" Guid="f44fe890-50be-4b70-b627-791a48ebb12b" SearchSteps="FuzzySelector, CV" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                  <uix:NGetText DisplayName="Get Text 'Venda (R$)'" HealingAgentBehavior="SameAsCard" sap:VirtualizedContainerService.HintSize="478,136" sap2010:WorkflowViewState.IdRef="NGetText_3" ScopeIdentifier="4e1d8203-3e0a-4724-ace1-3734fc3fb1d2" TextString="[vendaEurRaw]" Version="V5">
+                    <uix:NGetText.Target>
+                      <uix:TargetAnchorable BrowserURL="bcb.gov.br" CVScreenId="9f0b967c-da2a-4438-9ff3-74452498353c" ContentHash="4PxmX0JEyE6tlfyFPAxoNg" CvType="AnyWordGroup" DesignTimeRectangle="559, 738, 150, 31" ElementVisibilityArgument="Interactive" FullSelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' /&gt;&lt;webctrl class='text-right' tableCol='3' tableRow='2' tag='TD' /&gt;" Guid="90f1599d-ba27-49a2-b2b7-a93d3f1890de" InformativeScreenshot="38d5b3fe766e63d079d2b90b4be28552.png" Reference="8nUysG0dd0KdgXHyOIuUBQ/f00FpXfdx0C5c1sjeLwAJA" ScopeSelectorArgument="&lt;html app='msedge.exe' title='Banco Central do Brasil' /&gt;" SearchSteps="Selector, CV" Version="V6" WaitForReadyArgument="Interactive">
+                        <uix:TargetAnchorable.Anchors>
+                          <scg:List x:TypeArguments="uix:ITarget" Capacity="1">
+                            <uix:Target CVScreenId="9f0b967c-da2a-4438-9ff3-74452498353c" CvTextArea="619, 713, 87, 19" CvTextArgument="Venda (R$)" CvType="Text" DesignTimeRectangle="559, 707, 150, 31" ElementType="Text" FuzzySelectorArgument="&lt;webctrl aaname='Euro Compra (R$) Venda (R$)' tag='TABLE' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' /&gt;&lt;webctrl aaname='Venda (R$)' class='text-right' type='' tag='TH' matching:aaname='fuzzy' fuzzylevel:aaname='0.0' matching:class='fuzzy' fuzzylevel:class='0.0' check:innerText='Venda (R$)' /&gt;" Guid="2e68fe60-3996-42a3-9da3-656355ff46d1" SearchSteps="FuzzySelector, CV" />
+                          </scg:List>
+                        </uix:TargetAnchorable.Anchors>
+                      </uix:TargetAnchorable>
+                    </uix:NGetText.Target>
+                  </uix:NGetText>
+                </Sequence>
+              </ActivityAction>
+            </uix:NApplicationCard.Body>
+            <uix:NApplicationCard.TargetApp>
+              <uix:TargetApp Area="-8, -8, 1936, 1048" BrowserType="Edge" ContentHash="5SR6TQ_SGU6myFrSTaO0ew" IconBase64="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" InformativeScreenshot="a1aec44b11c034ee988b6c6f18893eb8.jpg" Reference="8nUysG0dd0KdgXHyOIuUBQ/_GRLvdzL50qJKKm07Y5nvw" Selector="&lt;html app='msedge.exe' title='Banco Central do Brasil' /&gt;" Url="[in_UrlEur]" Version="V2" />
+            </uix:NApplicationCard.TargetApp>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </uix:NApplicationCard>
+          <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="416,57" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
+            <ui:MultipleAssign.AssignOperations>
+              <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_1">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[dataEur]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[System.DateTime.ParseExact(dataCompleta, "dd/MM/yyyy", System.Globalization.CultureInfo.GetCultureInfo("pt-BR")).ToString("yyyy-MM-dd")]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_2">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[compraEur]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[System.Double.Parse(System.Text.RegularExpressions.Regex.Match(compraEurRaw, "[-+]?\d+[.,]\d+").Value, System.Globalization.CultureInfo.GetCultureInfo("pt-BR")).ToString()]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+                <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_3">
+                  <ui:AssignOperation.To>
+                    <OutArgument x:TypeArguments="x:String">[vendaEur]</OutArgument>
+                  </ui:AssignOperation.To>
+                  <ui:AssignOperation.Value>
+                    <InArgument x:TypeArguments="x:String">[System.Double.Parse(System.Text.RegularExpressions.Regex.Match(vendaEurRaw, "[-+]?\d+[.,]\d+").Value, System.Globalization.CultureInfo.GetCultureInfo("pt-BR")).ToString("F4", System.Globalization.CultureInfo.InvariantCulture)]</InArgument>
+                  </ui:AssignOperation.Value>
+                </ui:AssignOperation>
+              </scg:List>
+            </ui:MultipleAssign.AssignOperations>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:MultipleAssign>
+          <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[New Object() { dataEur, &quot;EUR&quot;, compraEur, vendaEur }]" DataTable="[dtEUR]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="AddDataRow_1">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:AddDataRow>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+            </ActivityAction.Argument>
+            <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="450,226" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="416,166" sap2010:WorkflowViewState.IdRef="LogMessage_1" Level="Error" Message="[&quot;Falha ao obter cotação EUR: &quot; &amp; exception.Message]" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence DisplayName="Finalmente" sap:VirtualizedContainerService.HintSize="450,90" sap2010:WorkflowViewState.IdRef="Sequence_5">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478,140" sap2010:WorkflowViewState.IdRef="MultipleAssign_2">
+      <ui:MultipleAssign.AssignOperations>
+        <scg:List x:TypeArguments="ui:AssignOperation" Capacity="4">
+          <ui:AssignOperation sap2010:WorkflowViewState.IdRef="AssignOperation_4">
+            <ui:AssignOperation.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[out_DT_EUR]</OutArgument>
+            </ui:AssignOperation.To>
+            <ui:AssignOperation.Value>
+              <InArgument x:TypeArguments="sd:DataTable">[dtEUR]</InArgument>
+            </ui:AssignOperation.Value>
+          </ui:AssignOperation>
+        </scg:List>
+      </ui:MultipleAssign.AssignOperations>
+    </ui:MultipleAssign>
+  </Sequence>
+</Activity>

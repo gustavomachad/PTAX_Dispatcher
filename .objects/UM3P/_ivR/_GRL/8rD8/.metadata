@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Euro",
+  "Type": "Element",
+  "Id": "8rD8AJknvUuB9DXgnCCg-A",
+  "Reference": "8nUysG0dd0KdgXHyOIuUBQ/8rD8AJknvUuB9DXgnCCg-A",
+  "ParentRef": "8nUysG0dd0KdgXHyOIuUBQ/_GRLvdzL50qJKKm07Y5nvw",
+  "Created": "2025-10-27T19:43:42.0500523Z",
+  "Updated": "2025-10-27T19:43:42.0500523Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.16.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.10.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}

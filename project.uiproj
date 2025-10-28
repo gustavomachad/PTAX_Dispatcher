@@ -1,0 +1,6 @@
+{
+  "Name": "PTAX_Dispatcher",
+  "ProjectType": "Process",
+  "Description": "Automatizar a captura das cotações PTAX do Dólar (USD) e do Euro (EUR) publicadas pelo Banco Central do Brasil (BACEN) e consolidá-las em um arquivo CSV com as colunas: data, moeda, cotacao_compra, cotacao_venda. O robô será executado de forma agendada (ex.: diária) e deverá entregar um CSV por intervalo/dia solicitado.",
+  "MainFile": "Main.xaml"
+}

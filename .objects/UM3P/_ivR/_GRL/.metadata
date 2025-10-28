@@ -1,0 +1,13 @@
+﻿{
+  "Name": "Edge Banco Central do Brasil",
+  "Type": "Screen",
+  "Id": "_GRLvdzL50qJKKm07Y5nvw",
+  "Reference": "8nUysG0dd0KdgXHyOIuUBQ/_GRLvdzL50qJKKm07Y5nvw",
+  "ParentRef": "8nUysG0dd0KdgXHyOIuUBQ/_ivRKys_UEKLpnibfq81SA",
+  "Created": "2025-10-27T19:28:15.342505Z",
+  "Updated": "2025-10-27T19:28:15.342505Z",
+  "CreatedBy": [
+    "UiPath.UIAutomationCore, Version=25.10.16.0, Culture=neutral, PublicKeyToken=null",
+    "UiPath.Platform, Version=25.10.1.0, Culture=neutral, PublicKeyToken=null"
+  ]
+}
